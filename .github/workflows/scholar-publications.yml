@@ -1,5 +1,10 @@
 name: Refresh Google Scholar publications
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scholar-publications.yml'
+      - 'scripts/update_scholar.py'
   schedule:
     - cron: '23 5 * * 1'
   workflow_dispatch:
