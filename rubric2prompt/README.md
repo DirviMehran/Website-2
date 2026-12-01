@@ -1,0 +1,12 @@
+# Rubric2Prompt v1.0
+A static, public educational prototype hosted on GitHub Pages. Template mode composes the input and permanent protocol without inference or storing assessment data on a server. Local AI mode optionally loads WebLLM 0.2.86 and Qwen2.5-7B-Instruct-q4f16_1-MLC in a browser worker; it uses a conservative 6,000-character context limit, 1,500 output tokens, and falls back to the full meta-prompt if inference fails or is truncated. Third-party code and model weights are downloaded only when selected. Model capabilities and browser support vary. No confidential data should be entered. Browser inference has not yet been end-to-end validated. The protocol is a condensed, operational version of the original universal marking protocol; it is not an empirically validated system.
+
+The permanent safeguards live in protocol.js; generated guidance is appended, not allowed to replace them. The user must review the final guide and obtain academic approval before consequential marking.
+
+Supported file formats: plain text, Markdown, CSV. Paste text from Word or PDF; those file formats are not directly parsed in this release.
+
+Next phase: optional hosted inference using Cloudflare Workers AI. Deploy an authenticated, rate-limited Worker with an AI binding, restrict allowed origins, require verified anti-abuse tokens, cap input/output size and enforce a budget. Keep the site on GitHub Pages and use a separate serverless endpoint. Do not embed API keys, publish an unprotected inference endpoint, enable paid usage without approval, or send assessment text to a provider without informed consent and appropriate institutional authorisation. Cloudflare account access and configuration are not available in this prototype.
+
+References: https://github.com/mlc-ai/web-llm ; https://developers.cloudflare.com/workers-ai/ ; https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/ .
+
+Tests before deployment: template content and original criteria preserved, missing inputs rejected by form, file size validation, local mode fallback, download/copy, mobile layout. Actual browser/GPU and user testing remain to be completed.
