@@ -5,3 +5,5 @@
 .sidebar.no-portrait .side-name{margin-top:0;}
 @media(max-width:950px){.sidebar .portrait{height:142.5px;}}
 @media(max-width:690px){.sidebar .portrait{width:67.5px;height:82.5px;}.sidebar:not(.no-portrait){grid-template-columns:67.5px 1fr;}.sidebar.no-portrait{display:block;}.sidebar.no-portrait .side-name{margin-top:0;}}
+
+.scholar-status{font-size:12px;color:var(--muted);margin:0 0 12px}.citation-count{display:inline-block;color:var(--accent);font-weight:650;font-size:12px;margin-top:5px}.pub h3 a{color:var(--ink)}.pub h3 a:hover{color:var(--accent)}
