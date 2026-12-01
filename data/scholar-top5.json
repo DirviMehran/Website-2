@@ -1,0 +1,47 @@
+{
+  "author_id": "D-9KQQYAAAAJ",
+  "source": "Google Scholar via SerpApi",
+  "updated_at": "2026-12-01T20:18:17.807465+00:00",
+  "articles": [
+    {
+      "citation_id": "D-9KQQYAAAAJ:aqlVkmm33-oC",
+      "title": "Environmental and economic sustainability through innovative green products by remanufacturing",
+      "authors": "B Sarkar, M Ullah, M Sarkar",
+      "publication": "Journal of Cleaner Production 332, 129813, 2022",
+      "year": "2022",
+      "citations": 371
+    },
+    {
+      "citation_id": "D-9KQQYAAAAJ:_kc_bZDykSQC",
+      "title": "Ramification of remanufacturing in a sustainable three-echelon closed-loop supply chain management for returnable products",
+      "authors": "M Ullah, I Asghar, M Zahid, M Omair, A AlArjani, B Sarkar",
+      "publication": "Journal of Cleaner Production 290, 125609, 2021",
+      "year": "2021",
+      "citations": 231
+    },
+    {
+      "citation_id": "D-9KQQYAAAAJ:eQOLeE2rZwMC",
+      "title": "Recovery-channel selection in a hybrid manufacturing-remanufacturing production model with RFID and product quality",
+      "authors": "M Ullah, B Sarkar",
+      "publication": "International Journal of Production Economics 219, 360-374, 2020",
+      "year": "2020",
+      "citations": 214
+    },
+    {
+      "citation_id": "D-9KQQYAAAAJ:u-x6o8ySG0sC",
+      "title": "Environmental and economic assessment of closed-loop supply chain with remanufacturing and returnable transport items",
+      "authors": "B Sarkar, M Ullah, N Kim",
+      "publication": "Computers & Industrial Engineering, 2017",
+      "year": "2017",
+      "citations": 185
+    },
+    {
+      "citation_id": "D-9KQQYAAAAJ:2osOgNQ5qMEC",
+      "title": "Large-scale disaster waste management under uncertain environment",
+      "authors": "MS Habib, B Sarkar, M Tayyab, MW Saleem, A Hussain, M Ullah, M Omair, ...",
+      "publication": "Journal of Cleaner Production 212, 200-222, 2019",
+      "year": "2019",
+      "citations": 125
+    }
+  ]
+}
