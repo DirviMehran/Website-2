@@ -3,11 +3,21 @@ const $ = id => document.getElementById(id);
 const keys = ["title","discipline","level","type","brief","rubric","outcomes","descriptors","extra"];
 let worker = null, busy = false, requestId = 0;
 const setError = message => { $("error").textContent=message; $("error").hidden=!message; };
-function getData(){return Object.fromEntries(keys.map(k=>[k,$(k).value.trim()]));}
+function selectedIds(){return [...document.querySelectorAll('input[name="specialist"]:checked')].map(el=>el.value);}
+function updateSpecialistCount(){$("specialist-count").textContent="("+selectedIds().length+" selected)";}
+function applySuggestions(){
+ const ids=new Set(suggestModules($("type").value));
+ document.querySelectorAll('input[name="specialist"]').forEach(el=>{if(ids.has(el.value))el.checked=true;});
+ updateSpecialistCount();
+ $("progress").textContent=ids.size?"Suggested rules added. Review and deselect any that do not apply.":"No suggestions for this assessment type. Select relevant rules manually.";
+}
+function getData(){return {...Object.fromEntries(keys.map(k=>[k,$(k).value.trim()])),modules:selectedIds()};}
+$("suggest").addEventListener("click",applySuggestions);
+document.querySelectorAll('input[name="specialist"]').forEach(el=>el.addEventListener("change",updateSpecialistCount));
 function setBusy(value){
  busy=value;
- ["generate","sample","clear","consent","brief-file","rubric-file",...keys].forEach(k=>$(k).disabled=value);
- document.querySelectorAll('input[name="mode"]').forEach(el=>el.disabled=value);
+ ["generate","sample","clear","consent","brief-file","rubric-file","suggest",...keys].forEach(k=>$(k).disabled=value);
+ document.querySelectorAll('input[name="mode"],input[name="specialist"]').forEach(el=>el.disabled=value);
  $("generate").textContent=value?"Generating…":"Generate prompt";
 }
 function updateCount(){
@@ -39,7 +49,7 @@ function runLocal(data){
   }
   worker.addEventListener("message",onMessage);
   worker.addEventListener("error",onError);
-  worker.postMessage({id,system:customSystem,context:contextOf(data)});
+  worker.postMessage({id,system:customSystem,context:contextOf(data)+"\nSelected specialist rule text:\n"+specialistText(data)});
  });
 }
 $("form").addEventListener("submit",async event=>{
@@ -49,7 +59,7 @@ $("form").addEventListener("submit",async event=>{
  const mode=document.querySelector('input[name="mode"]:checked').value;
  if(mode==="template"){showResult(buildMeta(data),false);$("progress").textContent="Template assembled in your browser.";return;}
  if(!navigator.gpu){showResult(buildMeta(data),false);setError("WebGPU is unavailable. A complete template has been generated instead.");return;}
- if(contextOf(data).length>6000){showResult(buildMeta(data),false);setError("These inputs exceed the experimental local mode's conservative 6,000-character limit. No text has been truncated; use the complete template instead.");return;}
+ if((contextOf(data)+specialistText(data)).length>6000){showResult(buildMeta(data),false);setError("These inputs exceed the experimental local mode's conservative 6,000-character limit. No text has been truncated; use the complete template instead.");return;}
  setBusy(true);
  try{
   $("progress").textContent="Loading local model. The initial download may be several gigabytes.";
@@ -66,12 +76,14 @@ $("form").addEventListener("submit",async event=>{
 $("sample").addEventListener("click",()=>{
  if(keys.some(k=>$(k).value.trim())&&!confirm("Replace your current inputs with a fictional example?"))return;
  keys.forEach(k=>$(k).value=sample[k]||"");
+ document.querySelectorAll('input[name="specialist"]').forEach(el=>el.checked=false);
+ applySuggestions();
  $("consent").checked=false;
  setError("");$("progress").textContent="Example loaded. Review the fields and confirm before generating.";
 });
 $("clear").addEventListener("click",()=>{
  if(!confirm("Clear all assessment inputs and the generated prompt?"))return;
- $("form").reset();$("output").value="";updateCount();setError("");$("progress").textContent="";$("result-label").textContent="Generate a prompt to see it here.";$("next-step").textContent="Generate a prompt, then review the assessment details and safeguards before using it in an authorised LLM.";
+ $("form").reset();updateSpecialistCount();$("output").value="";updateCount();setError("");$("progress").textContent="";$("result-label").textContent="Generate a prompt to see it here.";$("next-step").textContent="Generate a prompt, then review the assessment details and safeguards before using it in an authorised LLM.";
 });
 for(const [input,target] of [["brief-file","brief"],["rubric-file","rubric"]]){
  $(input).addEventListener("change",async()=>{
@@ -92,6 +104,6 @@ $("copy").addEventListener("click",async()=>{
 });
 $("download").addEventListener("click",()=>{
  const url=URL.createObjectURL(new Blob([$ ("output").value],{type:"text/plain;charset=utf-8"}));
- const a=document.createElement("a");a.href=url;a.download="rubric2prompt-marking-prompt.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const a=document.createElement("a");a.href=url;a.download="rubric2prompt-v2-marking-prompt.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 $("output").addEventListener("input",updateCount);updateCount();
