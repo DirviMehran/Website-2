@@ -1,7 +1,7 @@
 {
   "author_id": "D-9KQQYAAAAJ",
   "source": "Google Scholar via SerpApi",
-  "updated_at": "2026-12-01T20:18:17.807465+00:00",
+  "updated_at": "2026-12-07T17:15:53.585636+00:00",
   "articles": [
     {
       "citation_id": "D-9KQQYAAAAJ:aqlVkmm33-oC",
@@ -9,7 +9,7 @@
       "authors": "B Sarkar, M Ullah, M Sarkar",
       "publication": "Journal of Cleaner Production 332, 129813, 2022",
       "year": "2022",
-      "citations": 371
+      "citations": 374
     },
     {
       "citation_id": "D-9KQQYAAAAJ:_kc_bZDykSQC",
@@ -17,7 +17,7 @@
       "authors": "M Ullah, I Asghar, M Zahid, M Omair, A AlArjani, B Sarkar",
       "publication": "Journal of Cleaner Production 290, 125609, 2021",
       "year": "2021",
-      "citations": 231
+      "citations": 232
     },
     {
       "citation_id": "D-9KQQYAAAAJ:eQOLeE2rZwMC",
@@ -25,7 +25,7 @@
       "authors": "M Ullah, B Sarkar",
       "publication": "International Journal of Production Economics 219, 360-374, 2020",
       "year": "2020",
-      "citations": 214
+      "citations": 215
     },
     {
       "citation_id": "D-9KQQYAAAAJ:u-x6o8ySG0sC",
@@ -33,7 +33,7 @@
       "authors": "B Sarkar, M Ullah, N Kim",
       "publication": "Computers & Industrial Engineering, 2017",
       "year": "2017",
-      "citations": 185
+      "citations": 186
     },
     {
       "citation_id": "D-9KQQYAAAAJ:2osOgNQ5qMEC",
@@ -41,7 +41,7 @@
       "authors": "MS Habib, B Sarkar, M Tayyab, MW Saleem, A Hussain, M Ullah, M Omair, ...",
       "publication": "Journal of Cleaner Production 212, 200-222, 2019",
       "year": "2019",
-      "citations": 125
+      "citations": 126
     }
   ]
 }
